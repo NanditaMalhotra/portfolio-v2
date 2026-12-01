@@ -40,6 +40,26 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "rita-mobile",
+    title: "Translating a Desktop MVP into a Native Mobile App",
+    client: "Rita",
+    shortDescription:
+      "Rita's desktop product became the company's mobile launch MVP. Translated navigation, a dense calendar, and a component-driven Growth Journey without losing the logic of the original system.",
+    year: "2026",
+    role: "Product Designer",
+    team: "Me + Design Lead",
+    duration: "8 weeks",
+    tools: ["Figma", "Claude"],
+    tags: ["Product Design", "Information Architecture", "Design Systems"],
+    category: "product",
+    status: "published",
+    coverColor: "#0A0B0A",
+    coverImage: "/case-studies/rita-mobile/rita-home-cover.png",
+    coverFit: "cover",
+    coverImagePosition: "center",
+    glowColor: "#34D399",
+  },
+  {
     slug: "lumity",
     title: "Redesigning a Social Learning Platform, End-to-End",
     client: "Lumity",

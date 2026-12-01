@@ -8,6 +8,7 @@ interface Props {
   containerClassName?: string;
   containerStyle?: React.CSSProperties;
   imgClassName?: string;
+  lightboxImgClassName?: string;
 }
 
 export default function ExpandableImage({
@@ -16,6 +17,7 @@ export default function ExpandableImage({
   containerClassName = "rounded-3xl overflow-hidden",
   containerStyle,
   imgClassName = "h-auto",
+  lightboxImgClassName = "bg-white p-6",
 }: Props) {
   const [open, setOpen] = useState(false);
 
@@ -43,7 +45,7 @@ export default function ExpandableImage({
           <img
             src={src}
             alt={alt}
-            className="max-w-full max-h-full object-contain rounded-xl bg-white p-6"
+            className={`w-[92vw] h-[92vh] max-w-full max-h-full object-contain rounded-xl ${lightboxImgClassName}`}
             onClick={(e) => e.stopPropagation()}
           />
         </div>

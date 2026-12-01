@@ -9,6 +9,7 @@ interface Props {
   imgClassName?: string;
   zoom?: number;
   lensSize?: number;
+  lightboxImgClassName?: string;
 }
 
 export default function MagnifierImage({
@@ -18,6 +19,7 @@ export default function MagnifierImage({
   imgClassName = "",
   zoom = 2.5,
   lensSize = 220,
+  lightboxImgClassName = "bg-white p-6",
 }: Props) {
   const [enabled, setEnabled] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -109,7 +111,7 @@ export default function MagnifierImage({
           <img
             src={src}
             alt={alt}
-            className="max-w-full max-h-full object-contain rounded-xl bg-white p-6"
+            className={`w-[92vw] h-[92vh] max-w-full max-h-full object-contain rounded-xl ${lightboxImgClassName}`}
             onClick={(e) => e.stopPropagation()}
           />
         </div>
