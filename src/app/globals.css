@@ -8,6 +8,7 @@
   --color-parchment: #F3F2F8;
   --color-border: #E8E8EC;
 
+  --font-hanken: 'Hanken Grotesk';
   --font-display: 'MuseoModerno', var(--font-hanken), system-ui, sans-serif;
   --font-sans: var(--font-hanken), system-ui, sans-serif;
 }

@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HashScroll from "@/components/HashScroll";
-// MuseoModerno self-hosted via Fontsource — Google Fonts URL for this font returns 400
+// Both fonts self-hosted via Fontsource — next/font/google's Turbopack font
+// pipeline (@vercel/turbopack-next/internal/font/google/font) fails to resolve
+// on Vercel's build, and the Google Fonts URL for MuseoModerno returns 400 anyway.
+import "@fontsource/hanken-grotesk/300.css";
+import "@fontsource/hanken-grotesk/400.css";
+import "@fontsource/hanken-grotesk/500.css";
+import "@fontsource/hanken-grotesk/600.css";
+import "@fontsource/hanken-grotesk/700.css";
+import "@fontsource/hanken-grotesk/800.css";
 import "@fontsource/museomoderno/400.css";
 import "@fontsource/museomoderno/500.css";
 import "@fontsource/museomoderno/600.css";
@@ -11,13 +18,6 @@ import "@fontsource/museomoderno/700.css";
 import "@fontsource/museomoderno/800.css";
 import "@fontsource/museomoderno/900.css";
 import "./globals.css";
-
-const hankenGrotesk = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-hanken",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Nandita Malhotra",
@@ -37,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={hankenGrotesk.variable}>
+    <html lang="en">
       <body className="bg-cream text-ink font-sans antialiased min-h-screen flex flex-col">
         <Navbar />
         <HashScroll />

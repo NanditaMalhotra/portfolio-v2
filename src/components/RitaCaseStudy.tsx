@@ -227,7 +227,7 @@ function PanelLabel({ icon: Icon, children }: { icon: typeof Monitor; children: 
 function PinMarker({ n, top, left }: { n: number; top: number; left: number }) {
   return (
     <div
-      className="absolute z-10 flex items-center justify-center w-7 h-7 rounded-full bg-[#39F24A] text-sm font-bold font-sans text-black shadow-[0_0_0_3px_rgba(0,0,0,0.6)] -translate-x-1/2 -translate-y-1/2"
+      className="absolute z-10 flex items-center justify-center w-5 h-5 md:w-7 md:h-7 rounded-full bg-[#39F24A] text-[11px] md:text-sm font-bold font-sans text-black shadow-[0_0_0_2.5px_rgba(0,0,0,0.6)] md:shadow-[0_0_0_3px_rgba(0,0,0,0.6)] -translate-x-1/2 -translate-y-1/2"
       style={{ top: `${top}%`, left: `${left}%` }}
     >
       {n}
@@ -450,7 +450,8 @@ function RationaleTable({ rows }: { rows: RationaleRow[] }) {
       style={{ width: "100vw", left: "50%", transform: "translateX(-50%)" }}
     >
       <div className="max-w-6xl mx-auto px-6 md:px-10">
-        <div className="rounded-2xl bg-[#0A0A0A] overflow-hidden">
+        {/* Desktop: full table */}
+        <div className="hidden md:block rounded-2xl bg-[#0A0A0A] overflow-hidden">
           <div className="grid grid-cols-[80px_1.3fr_1.1fr_1.1fr_100px] gap-4 px-5 py-3 text-[10px] tracking-[0.15em] uppercase text-white/40 font-sans border-b border-white/10">
             <span>Version</span>
             <span>Layout</span>
@@ -501,6 +502,58 @@ function RationaleTable({ rows }: { rows: RationaleRow[] }) {
                 >
                   {row.chosen ? "Chosen" : "Not chosen"}
                 </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Mobile: stacked cards */}
+        <div className="flex md:hidden flex-col gap-4">
+          {rows.map((row) => (
+            <div
+              key={row.v}
+              className="rounded-2xl bg-[#0A0A0A] p-4"
+              style={
+                row.chosen
+                  ? { backgroundColor: "#0D1F14", border: "1px solid var(--color-accent)" }
+                  : undefined
+              }
+            >
+              <div className="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <p
+                    className="font-sans font-bold text-sm"
+                    style={{ color: row.chosen ? "#4ADE80" : "white" }}
+                  >
+                    {row.v}
+                  </p>
+                  <p className="font-sans font-semibold text-sm text-white mt-0.5">{row.label}</p>
+                </div>
+                <span
+                  className="text-[10px] font-sans font-semibold tracking-[0.1em] uppercase rounded-full border px-2.5 py-1 whitespace-nowrap shrink-0"
+                  style={
+                    row.chosen
+                      ? { borderColor: "#4ADE80", color: "#4ADE80" }
+                      : { borderColor: "rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.5)" }
+                  }
+                >
+                  {row.chosen ? "Chosen" : "Not chosen"}
+                </span>
+              </div>
+              <p className="text-sm text-white/60 font-sans leading-snug mb-3">{row.layout}</p>
+              <div className="flex flex-col gap-1 mb-2">
+                {row.strengths.map((s) => (
+                  <p key={s} className="text-sm font-sans leading-snug" style={{ color: "#4ADE80" }}>
+                    + {s}
+                  </p>
+                ))}
+              </div>
+              <div className="flex flex-col gap-1">
+                {row.weaknesses.map((w) => (
+                  <p key={w} className="text-sm font-sans leading-snug" style={{ color: "#D97706" }}>
+                    − {w}
+                  </p>
+                ))}
               </div>
             </div>
           ))}
@@ -663,21 +716,21 @@ function StepBox({
   return (
     <div
       ref={boxRef}
-      className="flex-1 min-w-0 rounded-xl border-2 border-accent bg-accent/5 p-3"
+      className="w-full md:flex-1 min-w-0 rounded-xl border-2 border-accent bg-accent/5 p-3"
     >
       <span className="font-sans text-xs tracking-[0.1em] text-accent font-bold">
         {n}
       </span>
       <p className="font-sans font-semibold text-sm text-ink mt-1.5 leading-snug">{label}</p>
-      <p className="text-xs text-ink/70 mt-1.5 leading-snug hidden md:block">{detail}</p>
+      <p className="text-xs text-ink/70 mt-1.5 leading-snug">{detail}</p>
     </div>
   );
 }
 
 function StepArrow() {
   return (
-    <div className="flex items-center text-stone/50 shrink-0">
-      <ArrowRight size={14} strokeWidth={1.5} />
+    <div className="flex items-center justify-center text-stone/50 shrink-0 h-5 md:h-auto">
+      <ArrowRight size={14} strokeWidth={1.5} className="rotate-90 md:rotate-0" />
     </div>
   );
 }
@@ -710,12 +763,12 @@ function ApproachFlow() {
 
   return (
     <div
-      className="my-8 relative pb-14"
+      className="my-8 relative pb-0 md:pb-14"
       style={{ width: "100vw", left: "50%", transform: "translateX(-50%)" }}
     >
       <div className="max-w-6xl mx-auto px-6 md:px-10">
-        <div ref={rowRef} className="relative flex items-stretch gap-1.5">
-          <div className="flex-1 min-w-0 rounded-xl border-2 border-dashed border-stone/40 p-3 flex flex-col justify-center">
+        <div ref={rowRef} className="relative flex flex-col md:flex-row md:items-stretch gap-3 md:gap-1.5">
+          <div className="w-full md:flex-1 min-w-0 rounded-xl border-2 border-dashed border-stone/40 p-3 flex flex-col justify-center">
             <p className="font-sans text-sm text-stone line-through decoration-stone/60">Discovery</p>
             <p className="text-xs text-stone mt-1.5 leading-snug">Skipped, already defined</p>
           </div>
@@ -734,7 +787,7 @@ function ApproachFlow() {
 
           {arc && (
             <div
-              className="absolute top-full pt-2 pointer-events-none"
+              className="hidden md:block absolute top-full pt-2 pointer-events-none"
               style={{ left: arc.left, width: arc.width }}
             >
               <svg width={arc.width} height={48} viewBox={`0 0 ${arc.width} 48`} aria-hidden>
@@ -753,6 +806,10 @@ function ApproachFlow() {
               </p>
             </div>
           )}
+
+          <p className="md:hidden text-xs text-accent font-sans font-semibold text-center pt-1">
+            ↺ Pushback (from Defend decisions) sends it back to exploring
+          </p>
         </div>
       </div>
     </div>
@@ -1042,22 +1099,22 @@ export default function RitaCaseStudy() {
                   pins: [
                     {
                       n: 1,
-                      desktopPos: { top: 11, left: 2 },
-                      mobilePos: { top: 28, left: 5 },
+                      desktopPos: { top: 11, left: 4 },
+                      mobilePos: { top: 28, left: 8 },
                       from: sections.calendarSchedule.changed[0].from,
                       to: sections.calendarSchedule.changed[0].to,
                     },
                     {
                       n: 2,
-                      desktopPos: { top: 81, left: 4 },
-                      extraPos: { top: 8, left: 2 },
+                      desktopPos: { top: 76, left: 5 },
+                      extraPos: { top: 8, left: 10 },
                       from: sections.calendarSchedule.changed[1].from,
                       to: sections.calendarSchedule.changed[1].to,
                     },
                     {
                       n: 3,
                       desktopPos: { top: 88, left: 38 },
-                      mobilePos: { top: 85, left: 2 },
+                      mobilePos: { top: 85, left: 4 },
                       from: sections.calendarSchedule.changed[2].from,
                       to: sections.calendarSchedule.changed[2].to,
                     },
@@ -1080,7 +1137,7 @@ export default function RitaCaseStudy() {
                   pins: [
                     {
                       n: 1,
-                      desktopPos: { top: 23, left: 1 },
+                      desktopPos: { top: 23, left: 90 },
                       mobilePos: { top: 39, left: 65 },
                       from: sections.calendarList.changed[0].from,
                       to: sections.calendarList.changed[0].to,
@@ -1094,7 +1151,7 @@ export default function RitaCaseStudy() {
                     },
                     {
                       n: 3,
-                      desktopPos: { top: 69, left: 1 },
+                      desktopPos: { top: 78, left: 88 },
                       mobilePos: { top: 55, left: 55 },
                       from: sections.calendarList.changed[2].from,
                       to: sections.calendarList.changed[2].to,
@@ -1190,9 +1247,9 @@ export default function RitaCaseStudy() {
                     to: c.to,
                     desktopPos: [
                       { top: 24, left: 2 },
-                      { top: 17, left: 98 },
+                      { top: 17, left: 97 },
                       { top: 12, left: 60 },
-                      { top: 73, left: 2 },
+                      { top: 73, left: 4 },
                     ][i],
                     mobilePos: [
                       { top: 13, left: 92 },
