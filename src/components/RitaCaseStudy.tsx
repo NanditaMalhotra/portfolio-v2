@@ -658,17 +658,17 @@ const calendarAnnotations: ScreenAnnotation[] = [
 const journeyAnnotations: ScreenAnnotation[] = [
   {
     label: "Read More",
-    top: 26,
+    top: 13,
     text: "The story behind your journey matters on day one, then it just gets in the way. Collapsing it keeps progress and pathways above the fold.",
   },
   {
     label: "Progress + Pace",
-    top: 52,
+    top: 40,
     text: "Progress became a bar you can read at a glance. Desktop showed pace as a date, so you had to compare it to your target. Mobile just says it: on track, ahead, or behind.",
   },
   {
     label: "Full-Row Tap",
-    top: 84,
+    top: 68,
     text: "Borrowed from Action Hub's badge list, but the whole row is the button: the standard mobile list pattern, an easier target one-handed, and obviously tappable.",
   },
 ];
@@ -1252,10 +1252,10 @@ export default function RitaCaseStudy() {
                       { top: 73, left: 4 },
                     ][i],
                     mobilePos: [
-                      { top: 13, left: 92 },
-                      { top: 29, left: 93 },
-                      { top: 44, left: 92 },
-                      { top: 61, left: 4 },
+                      { top: 22, left: 94 },
+                      { top: 27, left: 92 },
+                      { top: 42, left: 92 },
+                      { top: 66, left: 4 },
                     ][i],
                   })),
                 },
